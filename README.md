@@ -155,9 +155,10 @@ final KeyEncapsulationAlgorithm kem = ntruplus864;
 ## Data and failures
 
 Inputs and outputs use `Uint8List`. Each algorithm exposes an `id` and a
-`sizes` value. Incorrect key or ciphertext lengths throw
-`ArgumentError`; implementation failures throw `KpqCException`. Signature
-verification returns `false` for an invalid signature.
+`sizes` value. Incorrect key or ciphertext lengths and contexts longer than 255
+bytes throw `ArgumentError`. NTRU+ rejections of correctly sized inputs during
+encapsulation or decapsulation throw `KpqCException`. Signature verification
+returns `false` for invalid signatures, including signatures of the wrong length.
 
 ### Parameter sizes
 
@@ -189,10 +190,9 @@ All sizes are in bytes.
 | `smaugt256` | 1,440 | 1,728 | 1,376 | 32 |
 | `timer` | 672 | 832 | 608 | 32 |
 
-Methods reject values of the wrong size. Signature verification returns `false`
-for an invalid signature. NTRU+ rejects an invalid ciphertext. SMAUG-T performs
-implicit rejection and returns a replacement secret instead; that value will
-not equal the sender's shared secret.
+NTRU+ rejects an invalid ciphertext. SMAUG-T performs implicit rejection and
+returns a replacement secret instead; that value will not equal the sender's
+shared secret.
 
 ## Known-answer tests
 
